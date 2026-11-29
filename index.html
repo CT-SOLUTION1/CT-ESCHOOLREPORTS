@@ -53,7 +53,7 @@
   }
 })();
 </script>
-<script>const BUILD_ID = 'BUILD-2026-11-25-1800'; // <-- the ONLY thing to change on each deploy (keep it here at the top)</script>
+<script>const BUILD_ID = 'BUILD-2026-11-29-1200'; // <-- the ONLY thing to change on each deploy (keep it here at the top)</script>
 <script id="cte-pick-flow">
 /* Enter Scores: guided step-by-step flow. After each choice the page moves to the next unfinished field
    (subject → paper → assessment type → test → term → marked out of), and a later field can't be used
@@ -20000,13 +20000,13 @@ function nurseryReportCardHTML(s, cls, term, year, embedded, bareCard, pickerPer
         ${reportTermDateVisible('next')?`<div>Next term begins on ${info.nextTermBeginDate?fmtDateOrd(info.nextTermBeginDate):'—'}</div>`:''}
       </div>
       <div class="nrc-sg">
-        <span class="a">School Stamp:</span>
+        <span class="a">Signature:</span>
         <span class="p" style="${nrcSignFit('Class Teacher: '+ctName,'Head Teacher: '+(info.headteacher||''))}">Head Teacher: ${esc(info.headteacher||'')}</span>
         ${info.stamp?`<img class="stamp" src="${info.stamp}" alt="">`:''}
       </div>
     </div>
     ${reportFeeDisplayMode()!=='none' ? `<div class="nrc-legend"><span>${reportFeeVisible('balance')?`<b>FEES BALANCE</b>: ${s.feesBalance!=null?((s.feesBalCur||FEES_CUR)+' '+Number(s.feesBalance).toLocaleString()):((s.feesBalCur||FEES_CUR)+' <span class="fee-blank"></span>')}`:''}${reportFeeVisible('balance')&&reportFeeVisible('next')?'<span class="fee-gap"></span>':''}${reportFeeVisible('next')?`<b>NEXT TERM FEES</b>: ${s.nextTermFees!=null?((s.nextFeesCur||FEES_CUR)+' '+Number(s.nextTermFees).toLocaleString()):((s.nextFeesCur||FEES_CUR)+' <span class="fee-blank"></span>')}`:''}</span></div>` : ''}
-    ${info.motto?`<div class="nrc-mot">"${esc(info.motto)}"</div>`:''}
+    ${info.motto?`<div class="nrc-mot">MOTTO: ${esc(info.motto)}</div>`:''}
     ${themeOfYearText()?`<div class="nrc-theme" style="font-size:${themeFitPx(14,680)}px !important;white-space:nowrap;">THEME OF THE YEAR: ${esc(themeOfYearText())}</div>`:''}
   </div></div>`;
   { const f = nrcFitScale(card);
@@ -20574,7 +20574,7 @@ function reportCardHTML(studentId, embedded, viewTerm, viewYear, bareCard){
       </div>
 
       <div class="rc-sign-block">
-        <span class="rc-action">School Stamp:</span>
+        <span class="rc-action">Signature:</span>
         <span class="rc-person">Head Teacher: ${esc(htShown)}</span>
         ${DB.info.stamp?`<img loading="lazy" decoding="async" src="${DB.info.stamp}" class="rc-stamp" alt="">`:''}
       </div>
@@ -20582,7 +20582,7 @@ function reportCardHTML(studentId, embedded, viewTerm, viewYear, bareCard){
 
     ${reportFeeDisplayMode()!=='none' ? `<div class="legend-strip"><span>${reportFeeVisible('balance')?`<b>FEES BALANCE</b>: ${s.feesBalance!=null?((s.feesBalCur||FEES_CUR)+' '+Number(s.feesBalance).toLocaleString()):((s.feesBalCur||FEES_CUR)+' <span class="fee-blank"></span>')}`:''}${reportFeeVisible('balance')&&reportFeeVisible('next')?'<span class="fee-gap"></span>':''}${reportFeeVisible('next')?`<b>NEXT TERM FEES</b>: ${s.nextTermFees!=null?((s.nextFeesCur||FEES_CUR)+' '+Number(s.nextTermFees).toLocaleString()):((s.nextFeesCur||FEES_CUR)+' <span class="fee-blank"></span>')}`:''}</span></div>` : ''}
 
-    ${DB.info.motto?`<div class="rc-motto">"${esc(DB.info.motto)}"</div>`:''}
+    ${DB.info.motto?`<div class="rc-motto">MOTTO: ${esc(DB.info.motto)}</div>`:''}
 
     ${(assessmentsAddDirectly(cfg) || singleAssessOutOf100(cls.id)) ? '' : `<div class="rc-scoring-note">All assessments are first converted to a percentage before being averaged into the Paper Average and Final Average.</div>`}
     ${(()=>{ const _n = assessNoteFor(cls && cls.id); return _n ? `<div class="rc-scoring-note">${esc(_n)}</div>` : ''; })()}
@@ -21536,7 +21536,7 @@ function _drawReportCardPageCore(pdf, data, gapBoost){
   }
 
   const rightX = contentX+thirdW*2;
-  leftText('School Stamp: ______________', rightX, cy, 7.5);
+  leftText('Signature: ______________', rightX, cy, 7.5);
   leftText(`Head Teacher: ${data.signOff.htName}`, rightX, cy+11, 8, 'bold');   // name sits BELOW the stamp line
   // School stamp overlay: shrunk to fit within this sign-off block's own footprint
   // (never wider/taller than the Head Teacher column) and rotated diagonally, the
@@ -21577,7 +21577,7 @@ function _drawReportCardPageCore(pdf, data, gapBoost){
       cy += 20;
     }
   }
-  if(data.school.motto){ centerText(`"${data.school.motto}"`, contentX, contentW, cy, 11.5, 'bold', [0,0,0]); cy += 16; }
+  if(data.school.motto){ centerText(`MOTTO: ${data.school.motto}`, contentX, contentW, cy, 11.5, 'bold', [0,0,0]); cy += 16; }
   const _convNote = !assessmentsAddDirectly(data.cfg) && !singleAssessOutOf100(data.classId);
   if(_convNote) centerText('All assessments are first converted to a percentage before being averaged into the Paper Average and Final Average.', contentX, contentW, cy, 6.5, 'italic', muted);
   if(data.assessNote){ if(_convNote) cy += 9; centerText(data.assessNote, contentX, contentW, cy, 6.5, 'italic', muted); }
