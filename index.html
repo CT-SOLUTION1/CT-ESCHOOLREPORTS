@@ -53,7 +53,7 @@
   }
 })();
 </script>
-<script>const BUILD_ID = 'BUILD-2026-11-29-1500'; // <-- the ONLY thing to change on each deploy (keep it here at the top)</script>
+<script>const BUILD_ID = 'BUILD-2026-11-29-1700'; // <-- the ONLY thing to change on each deploy (keep it here at the top)</script>
 <script id="cte-pick-flow">
 /* Enter Scores: guided step-by-step flow. After each choice the page moves to the next unfinished field
    (subject → paper → assessment type → test → term → marked out of), and a later field can't be used
@@ -8616,7 +8616,7 @@ function liveAssignedTeacherInit(subject, classId, paper){
   return null;
 }
 function paperTeacherInit(studentId, subject, paper, term, year){
-  let rows = liveScores().filter(sc=>sc.studentId===studentId && sc.subject===subject && sc.term===term && sc.year===year && sc.teacher);
+  let rows = liveScores().filter(sc=>sc.studentId===studentId && sc.subject===subject && sc.term===term && String(sc.year)===String(year) && sc.teacher);
   if(paper!=null) rows = rows.filter(sc=>String(sc.paper)===String(paper));
   if(!rows.length) return null;
   // Only credit these initials to whoever entered the marks if that person is actually
