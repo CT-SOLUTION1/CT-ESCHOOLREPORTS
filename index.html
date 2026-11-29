@@ -53,7 +53,7 @@
   }
 })();
 </script>
-<script>const BUILD_ID = 'BUILD-2026-11-29-1200'; // <-- the ONLY thing to change on each deploy (keep it here at the top)</script>
+<script>const BUILD_ID = 'BUILD-2026-11-29-1500'; // <-- the ONLY thing to change on each deploy (keep it here at the top)</script>
 <script id="cte-pick-flow">
 /* Enter Scores: guided step-by-step flow. After each choice the page moves to the next unfinished field
    (subject → paper → assessment type → test → term → marked out of), and a later field can't be used
@@ -8634,7 +8634,7 @@ function paperTeacherInit(studentId, subject, paper, term, year){
 // had every paper broken out into its own report-card sub-row yet).
 function cwTestScore(studentId, subject, testName, paper, term, year){
   return liveScores().find(sc=>sc.studentId===studentId && sc.subject===subject && sc.kind==='AOI' && normLabel(sc.label)===normLabel(testName)
-    && sc.term===term && sc.year===year && (paper==null || String(sc.paper)===String(paper)));
+    && sc.term===term && String(sc.year)===String(year) && (paper==null || String(sc.paper)===String(paper)));
 }
 // Picks a grade by minimum-threshold only (not max) — a score qualifies for the
 // highest-ranked band whose minimum it meets or exceeds. This is deliberate: the
